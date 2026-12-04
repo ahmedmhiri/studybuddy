@@ -90,13 +90,7 @@ class _QuestionView extends StatelessWidget {
               borderRadius: BorderRadius.circular(3),
             ),
             const SizedBox(height: 24),
-            Text(
-              question.question,
-              style: textTheme.titleLarge?.copyWith(
-                fontFamily: AppTheme.serifFamily,
-                fontFamilyFallback: const ['Georgia', 'serif'],
-              ),
-            ),
+            Text(question.question, style: textTheme.titleLarge?.copyWith()),
             const SizedBox(height: 24),
             for (var i = 0; i < question.options.length; i++)
               _OptionTile(
@@ -248,10 +242,7 @@ class _QuizResult extends StatelessWidget {
                     ),
                     Text(
                       '${state.score}/$total',
-                      style: textTheme.displaySmall?.copyWith(
-                        fontFamily: AppTheme.serifFamily,
-                        fontFamilyFallback: const ['Georgia', 'serif'],
-                      ),
+                      style: textTheme.displaySmall?.copyWith(),
                     ),
                   ],
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// "Nocturne Notebook" (Dark Ink) — tokens taken from the Stitch DESIGN.md.
 class AppColors {
@@ -40,10 +41,10 @@ class AppColors {
 class AppTheme {
   const AppTheme._();
 
-  /// Headlines use a serif (Merriweather in the design); body uses a sans.
-  /// Fonts are not bundled yet, so the platform serif/sans fallbacks apply.
-  static const String serifFamily = 'Merriweather';
-  static const String sansFamily = 'PlusJakartaSans';
+  /// Headlines use a serif (Merriweather in the design); body uses a sans
+  /// (Plus Jakarta Sans). Both come from the google_fonts package.
+  static TextStyle serif([TextStyle? style]) =>
+      GoogleFonts.merriweather(textStyle: style);
 
   static ThemeData get dark {
     const scheme = ColorScheme(
@@ -72,21 +73,56 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.surface,
-      fontFamily: sansFamily,
     );
 
+    final sans = GoogleFonts.plusJakartaSansTextTheme(
+      base.textTheme,
+    ).apply(bodyColor: AppColors.onSurface, displayColor: AppColors.onSurface);
+    TextStyle? bold(TextStyle? s) =>
+        s == null ? null : serif(s.copyWith(fontWeight: FontWeight.w700));
+
     return base.copyWith(
-      textTheme: base.textTheme.copyWith(
-        headlineLarge: base.textTheme.headlineLarge?.copyWith(
-          fontFamily: serifFamily,
-          fontFamilyFallback: const ['Georgia', 'serif'],
-          fontWeight: FontWeight.w700,
+      textTheme: sans.copyWith(
+        displayLarge: bold(sans.displayLarge),
+        displayMedium: bold(sans.displayMedium),
+        displaySmall: bold(sans.displaySmall),
+        headlineLarge: bold(sans.headlineLarge),
+        headlineMedium: bold(sans.headlineMedium),
+        headlineSmall: bold(sans.headlineSmall),
+        titleLarge: bold(sans.titleLarge),
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.surfaceLow,
+        foregroundColor: AppColors.onSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: serif(
+          const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            color: AppColors.onSurface,
+          ),
         ),
-        headlineMedium: base.textTheme.headlineMedium?.copyWith(
-          fontFamily: serifFamily,
-          fontFamilyFallback: const ['Georgia', 'serif'],
-          fontWeight: FontWeight.w700,
+      ),
+      cardTheme: CardThemeData(
+        color: AppColors.surfaceContainer,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: const BorderSide(color: AppColors.outlineVariant),
         ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primaryContainer,
+        foregroundColor: AppColors.onPrimaryContainer,
+        elevation: 0,
+        extendedTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

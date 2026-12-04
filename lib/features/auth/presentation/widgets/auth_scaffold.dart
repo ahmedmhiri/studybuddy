@@ -44,11 +44,11 @@ class AuthScaffold extends StatelessWidget {
                   Text(
                     'Thoughtful studying, page by page.',
                     textAlign: TextAlign.center,
-                    style: textTheme.titleMedium?.copyWith(
-                      fontFamily: AppTheme.serifFamily,
-                      fontFamilyFallback: const ['Georgia', 'serif'],
-                      fontStyle: FontStyle.italic,
-                      color: AppColors.onSurfaceVariant,
+                    style: AppTheme.serif(
+                      textTheme.titleMedium?.copyWith(
+                        fontStyle: FontStyle.italic,
+                        color: AppColors.onSurfaceVariant,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 32),

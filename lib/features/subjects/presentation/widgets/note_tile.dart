@@ -25,7 +25,9 @@ class NoteTile extends StatelessWidget {
             children: [
               Text(
                 note.title,
-                style: textTheme.titleMedium,
+                style: AppTheme.serif(
+                  textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),

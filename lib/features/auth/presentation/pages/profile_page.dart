@@ -33,7 +33,18 @@ class ProfileView extends StatefulWidget {
 class _ProfileViewState extends State<ProfileView> {
   final _name = TextEditingController();
   final _email = TextEditingController();
-  bool _filled = false; // purely visual: controllers seeded once
+
+  @override
+  void initState() {
+    super.initState();
+    // load() already ran in BlocProvider.create, before the listener
+    // subscribed, so seed the controllers from the current state here.
+    final user = context.read<ProfileCubit>().state.user;
+    if (user != null) {
+      _name.text = user.displayName;
+      _email.text = user.email;
+    }
+  }
 
   @override
   void dispose() {
@@ -46,12 +57,6 @@ class _ProfileViewState extends State<ProfileView> {
   Widget build(BuildContext context) {
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
-        final user = state.user;
-        if (user != null && !_filled) {
-          _filled = true;
-          _name.text = user.displayName;
-          _email.text = user.email;
-        }
         final message = switch (state.status) {
           ProfileStatus.saved => 'Profile saved',
           ProfileStatus.failure => state.errorMessage,

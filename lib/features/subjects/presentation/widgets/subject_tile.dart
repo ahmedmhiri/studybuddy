@@ -20,14 +20,28 @@ class SubjectTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
         onTap: onTap,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 12,
+        ),
         leading: CircleAvatar(
-          radius: 12,
+          radius: 6,
           backgroundColor: Color(subject.colorValue),
         ),
-        title: Text(subject.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        horizontalTitleGap: 12,
+        title: Text(
+          subject.name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTheme.serif(
+            Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w700, fontSize: 18),
+          ),
+        ),
         trailing: PopupMenuButton<SubjectMenuAction>(
           tooltip: 'Subject options',
           iconColor: AppColors.outline,

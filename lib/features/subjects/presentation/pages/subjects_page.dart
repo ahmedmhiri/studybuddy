@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/subject.dart';
 import '../cubit/subjects_cubit.dart';
 import '../cubit/subjects_state.dart';
@@ -68,7 +69,14 @@ class SubjectsView extends StatelessWidget {
       builder: (context, state) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Your notebooks'),
+            title: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.auto_stories_outlined, color: AppColors.primary),
+                SizedBox(width: 12),
+                Text('StudyBuddy'),
+              ],
+            ),
             actions: [
               IconButton(
                 tooltip: 'Profile',
@@ -97,8 +105,15 @@ class SubjectsView extends StatelessWidget {
               onAction: () => _create(context),
             ),
             SubjectsStatus.success => ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 96),
               children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: Text(
+                    'Subjects',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ),
                 for (final subject in state.subjects)
                   SubjectTile(
                     subject: subject,

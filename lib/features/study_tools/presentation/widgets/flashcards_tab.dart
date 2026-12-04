@@ -183,10 +183,7 @@ class _Card extends StatelessWidget {
                     child: Text(
                       text,
                       textAlign: TextAlign.center,
-                      style: textTheme.headlineSmall?.copyWith(
-                        fontFamily: AppTheme.serifFamily,
-                        fontFamilyFallback: const ['Georgia', 'serif'],
-                      ),
+                      style: textTheme.headlineSmall?.copyWith(),
                     ),
                   ),
                 ),
