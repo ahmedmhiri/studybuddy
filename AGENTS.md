@@ -15,6 +15,8 @@ This file is the **single source of truth** for every agent (Antigravity, Claude
 | Editing a Cubit, state, page or widget | `.agents/rules/state-management.md` |
 | Editing `test/**` | `.agents/rules/testing.md` |
 | Touching Firebase Auth, Firestore or AI Logic | `.agents/rules/firebase.md` |
+| Editing `lib/**/presentation/**` (any UI) | `.agents/rules/nocturne-ui.md` |
+| Creating any MCP / key / config file, or before `git add` or zipping | `.agents/rules/secrets-and-mcp-config.md` |
 
 Antigravity loads `.agents/rules/` automatically. Every other agent: open the rule file yourself when the row above matches.
 

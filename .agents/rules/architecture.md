@@ -42,3 +42,11 @@ Full explanation: `docs/architecture.md`. This rule is the checklist.
 ## Not in this project
 
 No `Either`/`dartz`/`fpdart`, no `freezed`, no code generation, no extra mapper classes, no "base use case" generics. Keep it lite.
+
+## When an installed skill disagrees
+
+Our rules win over any skill (skills are never edited).
+
+- `flutter-setup-declarative-routing` tells you to run `flutter create` and `flutter pub add go_router` and to configure native deep links. The project and `go_router` already exist: put routes only in `lib/core/router/app_router.dart`, and ask before touching `android/` (deep-link manifest, asset links).
+- `dart-run-static-analysis` suggests `dart fix --apply` and stricter analyzer options. Run `dart fix --dry-run` first and show the diff. Ask before changing `analysis_options.yaml`.
+- `flutter-add-widget-test` shows widgets that create their own `MaterialApp`. Ours do not: wrap the widget under test in `MaterialApp(theme: AppTheme.dark, ...)` in the test, and provide Cubits with `BlocProvider.value` and a mocked Cubit.
