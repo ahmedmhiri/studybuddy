@@ -52,7 +52,11 @@ class _CardDeck extends StatefulWidget {
 }
 
 class _CardDeckState extends State<_CardDeck> {
-  final _controller = PageController(); // purely visual state
+  // Purely visual state. The tab view disposes this widget, so resume at the
+  // card the cubit is on.
+  late final _controller = PageController(
+    initialPage: context.read<FlashcardsCubit>().state.index,
+  );
 
   @override
   void dispose() {

@@ -30,7 +30,7 @@ Each student has a private account so their subjects and notes are theirs only, 
 - [x] **AC6** — While signing in, the button shows a progress indicator and is disabled.
 
 **Session**
-- [ ] **AC7** — Given I was signed in, when I restart the app, then I open on `/subjects` without seeing `/login`.
+- [x] **AC7** — Given I was signed in, when I restart the app, then I open on `/subjects` without seeing `/login`.
 - [x] **AC8** — Given I'm signed out, when I open any protected route, then I'm redirected to `/login`.
 
 **Forgot password (`/forgot-password`)** — Should
@@ -39,7 +39,7 @@ Each student has a private account so their subjects and notes are theirs only, 
 **Profile (`/profile`)** — Should
 - [x] **AC10** — I see my display name and email (email is read-only).
 - [x] **AC11** — When I save a new display name (2–40 chars), it updates in Firestore and on screen.
-- [ ] **AC12** — When I tap *Sign out*, I land on `/login` and the back button doesn't return to protected screens.
+- [x] **AC12** — When I tap *Sign out*, I land on `/login` and the back button doesn't return to protected screens.
 
 ## 4. UI
 
