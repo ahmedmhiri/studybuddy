@@ -53,12 +53,13 @@ class SubjectsCubit extends Cubit<SubjectsState> {
 
   Future<void> delete(String id) => _run(() => _deleteSubject(id));
 
-  /// Number of notes that deleting the subject would remove.
-  Future<int> noteCount(String id) async {
+  /// Number of notes that deleting the subject would remove, or `null` when
+  /// they cannot be counted (offline, for example).
+  Future<int?> noteCount(String id) async {
     try {
       return await _countNotes(id);
     } on Failure {
-      return 0;
+      return null;
     }
   }
 

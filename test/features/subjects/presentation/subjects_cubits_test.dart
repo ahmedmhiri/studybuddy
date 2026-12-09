@@ -132,9 +132,9 @@ void main() {
       expect: () => <SubjectsState>[],
     );
 
-    test('noteCount returns 0 when counting fails', () async {
+    test('noteCount returns null when counting fails', () async {
       when(() => count('s1')).thenThrow(const NetworkFailure('offline'));
-      expect(await build().noteCount('s1'), 0);
+      expect(await build().noteCount('s1'), isNull);
     });
   });
 

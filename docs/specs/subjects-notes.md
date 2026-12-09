@@ -65,6 +65,7 @@ Students keep notes organized by subject in one place, so revising starts from t
 | Duplicate subject name | Allowed (students may have two "TD" subjects) |
 | Note opened by id that no longer exists | `NotFoundFailure` → "This note was deleted" + back to list |
 | Offline | Firestore cache shows existing data; writes are queued by Firestore; show no error for queued writes |
+| Notes cannot be counted before a delete | Ask "Delete <name> and all its notes?" (never a wrong number) |
 | Deleting a subject with many notes | Delete notes in batches of up to 500, then the subject |
 
 ## 8. Tests required

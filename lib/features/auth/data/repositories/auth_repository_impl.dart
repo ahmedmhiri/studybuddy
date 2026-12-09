@@ -12,6 +12,11 @@ class AuthRepositoryImpl implements AuthRepository {
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
 
+  /// Firebase signs a new account in before its profile is written. Until
+  /// `register` finishes, report nobody as signed in, so the router stays on
+  /// the Register screen and a failure can be shown there (spec F1 § 7).
+  bool _registering = false;
+
   DocumentReference<Map<String, dynamic>> _userDoc(String uid) =>
       _firestore.collection('users').doc(uid);
 
@@ -29,7 +34,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   AppUser? get currentUser {
     final user = _auth.currentUser;
-    return user == null ? null : _toEntity(user);
+    return user == null || _registering ? null : _toEntity(user);
   }
 
   @override
@@ -54,6 +59,19 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
+    _registering = true;
+    try {
+      return await _createAccount(displayName, email, password);
+    } finally {
+      _registering = false;
+    }
+  }
+
+  Future<AppUser> _createAccount(
+    String displayName,
+    String email,
+    String password,
+  ) async {
     final User user;
     try {
       final credential = await _auth.createUserWithEmailAndPassword(

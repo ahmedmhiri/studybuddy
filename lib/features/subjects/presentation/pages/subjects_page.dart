@@ -46,10 +46,14 @@ class SubjectsView extends StatelessWidget {
     final cubit = context.read<SubjectsCubit>();
     final count = await cubit.noteCount(subject.id);
     if (!context.mounted) return;
-    final noun = count == 1 ? 'note' : 'notes';
+    final notes = switch (count) {
+      null => 'all its notes',
+      1 => 'its 1 note',
+      _ => 'its $count notes',
+    };
     final ok = await confirm(
       context,
-      message: 'Delete ${subject.name} and its $count $noun?',
+      message: 'Delete ${subject.name} and $notes?',
       confirmLabel: 'Delete',
     );
     if (ok) await cubit.delete(subject.id);

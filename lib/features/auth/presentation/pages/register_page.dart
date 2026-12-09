@@ -80,7 +80,7 @@ class _RegisterViewState extends State<RegisterView> {
           children: [
             AuthTabSwitch(
               loginSelected: false,
-              onLogin: () => context.go(AppRoutes.login),
+              onLogin: loading ? () {} : () => context.go(AppRoutes.login),
               onSignUp: () {},
             ),
             const SizedBox(height: 20),
